@@ -1,6 +1,6 @@
 # schema.py
 
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
 
 class ProductCreate(BaseModel):
     name : str
@@ -19,4 +19,19 @@ class ProductUpdate(BaseModel):
 class ProductResponse(ProductCreate):
     id : int
     model_config = {"from_attributes": True}
+
+class UserCreate(BaseModel):
+    email: EmailStr
+    password: str
+
+class UserResponse(BaseModel):
+    id: int
+    email: EmailStr
+
+    model_config = {"from_attributes": True}
+
+class Token(BaseModel):
+    access_token : str
+    token_type : str
+
     
